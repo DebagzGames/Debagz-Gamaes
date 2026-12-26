@@ -1,23 +1,159 @@
+```html
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>سایت اختصاصی من</title>
-    <style>
-        body {
-            background: #10131c;
-            color: white;
-            font-family: Tahoma, sans-serif;
-            text-align: center;
-            padding: 100px 20px;
-        }
-        h1 { color: #00d9ff; }
-        p { color: #aaa; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Debagz Games | Indie Game Studio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0b0b0e;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    border-bottom: 1px solid #25252b;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #e63946;
+}
+
+nav a {
+    color: #aaa;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #e63946;
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 8vw, 85px);
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #e63946;
+}
+
+.hero p {
+    color: #999;
+    font-size: 18px;
+    margin-bottom: 35px;
+}
+
+.btn {
+    padding: 14px 35px;
+    background: #e63946;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #a91e2b;
+    transform: translateY(-3px);
+}
+
+.about {
+    padding: 80px 10%;
+    text-align: center;
+    background: #121217;
+}
+
+.about h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.about p {
+    color: #aaa;
+    line-height: 2;
+}
+
+footer {
+    padding: 30px;
+    text-align: center;
+    color: #666;
+}
+
+@media(max-width:600px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav a {
+        margin: 0 8px;
+        font-size: 13px;
+    }
+}
+</style>
 </head>
+
 <body>
-    <h1>به سایت من خوش آمدید</h1>
-    <p>این اولین سایت اختصاصی من است!</p>
+
+<header>
+    <div class="logo">DEBAGZ <span>GAMES</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#games">Games</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>WE CREATE <span>WORLDS.</span></h1>
+    <p>Independent Game Development Studio</p>
+    <a href="#about" class="btn">Discover Us</a>
+</section>
+
+<section class="about" id="about">
+    <h2>ABOUT DEBAGZ</h2>
+    <p>
+        We are an independent game development studio
+        passionate about creating unique gaming experiences.
+    </p>
+</section>
+
+<footer>
+    © 2026 Debagz Games. All Rights Reserved.
+</footer>
+
 </body>
 </html>
+```
