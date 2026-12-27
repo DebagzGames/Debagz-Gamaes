@@ -17,10 +17,11 @@
        Leave url empty ("") to show the channel as "SOON / به‌زودی".
        Add a full https:// link to turn it into an active link automatically. */
     socials: [
-      { id: 'instagram', label: 'INSTAGRAM', url: '' },
+      { id: 'instagram', label: 'INSTAGRAM', url: 'https://ig.me/m/debagzgames' },
+      { id: 'telegram',  label: 'TELEGRAM',  url: 'https://t.me/DebagzGaames' },
       { id: 'x',         label: 'X / TWITTER', url: '' },
-      { id: 'youtube',   label: 'YOUTUBE', url: '' },
-      { id: 'discord',   label: 'DISCORD', url: '' }
+      { id: 'youtube',   label: 'YOUTUBE',   url: '' },
+      { id: 'discord',   label: 'DISCORD',   url: '' }
     ],
 
     /* Small labels used by the contact interactions. */
@@ -31,6 +32,10 @@
       copyFailed: 'کپی نشد؛ لطفاً ایمیل را دستی انتخاب کنید.',
       formInvalid: 'لطفاً فیلدهای ضروری را کامل و ایمیل خود را درست وارد کنید.',
       formStatus: 'ایمیل شما آماده شد؛ برنامهٔ ایمیل باز می‌شود. اگر باز نشد، از این لینک استفاده کنید:',
+      formFallbackLink: 'باز کردن ایمیل آماده'
+    }
+  };
+})();
       formFallbackLink: 'باز کردن ایمیل آماده'
     }
   };
