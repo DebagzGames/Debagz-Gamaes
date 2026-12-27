@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://debagzgames.github.io/Debagz-Gamaes/sitemap.xml

@@ -1,0 +1,334 @@
+/* ==========================================================================
+   DEBAGZ GAMES — GLOBAL FOUNDATION
+   Design system, fonts, reset, typography, tokens and utilities.
+   ========================================================================== */
+
+/* ---------- Fonts (self-hosted, SIL Open Font License) ---------- */
+@font-face {
+  font-family: 'Bebas Neue';
+  src: url('../assets/fonts/bebas-neue-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('../assets/fonts/space-grotesk-var.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Mono';
+  src: url('../assets/fonts/space-mono-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Mono';
+  src: url('../assets/fonts/space-mono-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('../assets/fonts/vazirmatn-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('../assets/fonts/vazirmatn-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('../assets/fonts/vazirmatn-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Design tokens ---------- */
+:root {
+  /* Brand palette */
+  --bg: #0B0B0E;
+  --bg-deep: #07070A;
+  --bg-canvas: #050609;
+  --bg-elev: #111117;
+  --bg-card: #0F0F14;
+  --bg-glass: rgba(10, 10, 15, .62);
+
+  --ink: #F4F1EA;
+  --white: #FFFFFF;
+  --muted: #A6A3AB;
+  --muted-strong: #C8C4BF;
+  --muted-dim: #7F7C86;
+  --muted-faint: #5E5C66;
+
+  --red: #E63946;
+  --red-bright: #FF5D69;
+  --red-deep: #8F1622;
+  --red-cta: #C92533;
+
+  --line: #292930;
+  --line-soft: rgba(255, 255, 255, .09);
+  --line-strong: rgba(255, 255, 255, .17);
+
+  /* Type */
+  --font-display: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+  --font-ui: 'Space Grotesk', 'Vazirmatn', sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, Consolas, monospace;
+  --font-fa: 'Vazirmatn', Tahoma, sans-serif;
+
+  /* Layout */
+  --container: 1320px;
+  --container-narrow: 1040px;
+  --gutter: clamp(20px, 4.6vw, 64px);
+  --header-h: 90px;
+  --section-y: clamp(72px, 9vw, 132px);
+  --radius: 14px;
+
+  /* Motion */
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+* { margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 20px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-fa);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.9;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+picture,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+img { height: auto; }
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+ul,
+ol { list-style: none; }
+
+table { border-collapse: collapse; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+p { text-wrap: pretty; }
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 400;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--red);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--red-bright);
+  outline-offset: 4px;
+}
+
+/* Thin dark scrollbar */
+@supports selector(::-webkit-scrollbar) {
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #08080B; }
+  ::-webkit-scrollbar-thumb { background: #2C2C35; border: 2px solid #08080B; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--red-deep); }
+}
+
+/* ---------- Language & type helpers ---------- */
+.fa {
+  font-family: var(--font-fa);
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+.en {
+  font-family: var(--font-ui);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: .86;
+  letter-spacing: .015em;
+  text-transform: uppercase;
+}
+
+.display-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink);
+}
+
+.text-red { color: var(--red-bright); }
+.text-ink { color: var(--ink); }
+.text-muted { color: var(--muted); }
+
+/* ---------- Layout ---------- */
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + (var(--gutter) * 2));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--narrow {
+  max-width: calc(var(--container-narrow) + (var(--gutter) * 2));
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section-y);
+}
+
+.section--tight { padding-block: clamp(54px, 6vw, 88px); }
+.section--deep { background: var(--bg-deep); }
+.section--canvas { background: var(--bg-canvas); }
+
+.section--elev {
+  background:
+    radial-gradient(900px 520px at 82% 12%, rgba(230, 57, 70, .07), transparent 62%),
+    linear-gradient(180deg, #0B0B0E 0%, #0D0D12 100%);
+}
+
+.section--line { border-top: 1px solid var(--line); }
+
+/* Subtle blueprint grid backdrop for editorial sections */
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(255, 255, 255, .025) 1px, transparent 1px);
+  background-size: 96px 96px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 82%);
+          mask-image: linear-gradient(180deg, #000 0%, transparent 82%);
+}
+
+/* ---------- Accessibility utilities ---------- */
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 16px;
+  z-index: 1000;
+  padding: 11px 18px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-fa);
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 4px;
+  transform: translateY(-200%);
+  transition: transform .25s var(--ease);
+}
+.skip-link:focus { transform: translateY(0); }
+
+/* Fallback link style for no-JS users */
+.noscript-note {
+  position: relative;
+  z-index: 5;
+  padding: 12px 18px;
+  background: #1A1115;
+  border-bottom: 1px solid rgba(230, 57, 70, .4);
+  color: #E4D7D9;
+  font-family: var(--font-fa);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ---------- Page transition ---------- */
+html.js body {
+  opacity: 1;
+  transition: opacity .24s ease;
+}
+html.js body.is-leaving { opacity: 0; }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  html.js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
